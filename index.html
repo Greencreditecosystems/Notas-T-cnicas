@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nota Técnica | Green Credit Ecosystems — Liquidez da CPR Verde</title>
+    <style>
+        :root {
+            --verde-escuro: #1a3a0a;
+            --verde-principal: #2d5016;
+            --verde-medio: #4a7c2e;
+            --verde-claro: #6b9b37;
+            --verde-suave: #e8f0dc;
+            --verde-bg: #f4f8ee;
+            --terra: #6b5b3e;
+            --terra-claro: #8b7355;
+            --off-white: #fafbf7;
+            --texto: #2c2c2c;
+            --texto-claro: #5a5a5a;
+            --borda: #d4ddc8;
+            --dourado: #a89040;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: var(--off-white);
+            color: var(--texto);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            top: 0; left: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, var(--verde-escuro) 0%, var(--verde-principal) 100%);
+            color: #fff;
+            overflow-y: auto;
+            z-index: 100;
+            padding: 30px 20px;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+        }
+
+        .sidebar-header {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 25px;
+        }
+
+        .sidebar-header .logo-text {
+            font-family: 'Arial', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 8px;
+        }
+
+        .sidebar-header h2 {
+            font-size: 16px;
+            font-weight: normal;
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        .sidebar-header .ref {
+            font-family: 'Arial', sans-serif;
+            font-size: 10px;
+            color: var(--dourado);
+            margin-top: 8px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar nav ul { list-style: none; }
+
+        .sidebar nav ul li { margin-bottom: 4px; }
+
+        .sidebar nav ul li a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-family: 'Arial', sans-serif;
+            font-size: 12px;
+            padding: 8px 12px;
+            display: block;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar nav ul li a:hover {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border-left-color: var(--dourado);
+        }
+
+        .sidebar nav ul li a.sub {
+            padding-left: 24px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .sidebar nav ul li a.sub:hover { color: rgba(255,255,255,0.9); }
+
+        .sidebar-contact {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+        }
+
+        .sidebar-contact p {
+            font-family: 'Arial', sans-serif;
+            font-size: 10px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-contact a {
+            color: var(--dourado);
+            text-decoration: none;
+            font-family: 'Arial', sans-serif;
+            font-size: 11px;
+            word-break: break-all;
+        }
+
+        .sidebar-contact a:hover { text-decoration: underline; }
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 280px;
+            padding: 50px 60px;
+            max-width: 1100px;
+        }
+
+        /* HEADER */
+        .doc-header {
+            text-align: center;
+            padding-bottom: 40px;
+            border-bottom: 3px double var(--verde-medio);
+            margin-bottom: 40px;
+        }
+
+        .doc-header .institution {
+            font-family: 'Arial', sans-serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--verde-medio);
+            margin-bottom: 20px;
+        }
+
+        .doc-header h1 {
+            font-size: 28px;
+            color: var(--verde-escuro);
+            font-weight: normal;
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+
+        .doc-header .subtitle {
+            font-size: 16px;
+            color: var(--terra);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .doc-header .meta {
+            font-family: 'Arial', sans-serif;
+            font-size: 12px;
+            color: var(--texto-claro);
+        }
+
+        .doc-header .meta span { margin: 0 10px; }
+        .doc-header .meta .divider { color: var(--borda); }
+
+        /* SECTIONS */
+        section {
+            margin-bottom: 45px;
+            scroll-margin-top: 30px;
+        }
+
+        h2 {
+            font-size: 22px;
+            color: var(--verde-principal);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--verde-suave);
+            font-weight: normal;
+        }
+
+        h3 {
+            font-size: 17px;
+            color: var(--verde-medio);
+            margin: 25px 0 12px 0;
+            font-weight: normal;
+        }
+
+        h4 {
+            font-size: 15px;
+            color: var(--terra);
+            margin: 20px 0 10px 0;
+            font-weight: bold;
+        }
+
+        p {
+            margin-bottom: 14px;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 13px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        table thead { background: var(--verde-principal); color: #fff; }
+
+        table th {
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: normal;
+            letter-spacing: 0.5px;
+        }
+
+        table td {
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        table tbody tr:nth-child(even) { background: var(--verde-bg); }
+        table tbody tr:hover { background: var(--verde-suave); }
+
+        /* DIAGRAM BOX */
+        .diagram {
+            background: var(--verde-bg);
+            border: 1px solid var(--borda);
+            border-left: 4px solid var(--verde-medio);
+            padding: 25px 30px;
+            margin: 25px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-x: auto;
+            white-space: pre;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* CALLOUT */
+        .callout {
+            background: linear-gradient(135deg, var(--verde-suave) 0%, var(--verde-bg) 100%);
+            border: 1px solid var(--borda);
+            border-left: 4px solid var(--verde-claro);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .callout.warning {
+            background: linear-gradient(135deg, #fef9e7 0%, #fdf6e3 100%);
+            border-left-color: var(--dourado);
+        }
+
+        .callout strong { color: var(--verde-principal); }
+        .callout.warning strong { color: var(--terra); }
+
+        ul, ol { margin: 10px 0 15px 25px; }
+        li { margin-bottom: 6px; }
+
+        .timeline {
+            margin: 25px 0;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .timeline li {
+            position: relative;
+            padding: 15px 20px 15px 30px;
+            margin-bottom: 10px;
+            background: var(--verde-bg);
+            border-radius: 0 6px 6px 0;
+            border-left: 4px solid var(--verde-medio);
+        }
+
+        .timeline li:nth-child(2) { border-left-color: var(--verde-claro); }
+        .timeline li:nth-child(3) { border-left-color: var(--dourado); }
+
+        .timeline li strong {
+            color: var(--verde-principal);
+            font-family: 'Arial', sans-serif;
+            font-size: 13px;
+        }
+
+        /* REFERENCES */
+        .references {
+            background: var(--verde-bg);
+            border: 1px solid var(--borda);
+            padding: 25px 30px;
+            border-radius: 6px;
+            margin-top: 30px;
+        }
+
+        .references ol { margin-left: 20px; }
+
+        .references li {
+            font-size: 13px;
+            font-family: 'Arial', sans-serif;
+            margin-bottom: 10px;
+            color: var(--texto-claro);
+            line-height: 1.5;
+        }
+
+        .references li em { color: var(--texto); }
+
+        /* CONTACT SECTION */
+        .contact-section {
+            background: linear-gradient(135deg, var(--verde-principal) 0%, var(--verde-escuro) 100%);
+            color: #fff;
+            padding: 35px 40px;
+            border-radius: 8px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .contact-section h3 {
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .contact-section p {
+            color: rgba(255,255,255,0.85);
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .contact-section .email-link {
+            display: inline-block;
+            color: var(--dourado);
+            font-family: 'Arial', sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 12px 30px;
+            border: 2px solid var(--dourado);
+            border-radius: 4px;
+            margin-top: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .contact-section .email-link:hover {
+            background: rgba(168, 144, 64, 0.15);
+        }
+
+        .contact-section .signature-name {
+            margin-top: 20px;
+            font-family: 'Georgia', serif;
+            font-size: 14px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* FOOTER */
+        .doc-footer {
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 2px solid var(--verde-suave);
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            font-size: 11px;
+            color: var(--texto-claro);
+        }
+
+        .doc-footer .signature {
+            margin-bottom: 20px;
+            font-family: 'Georgia', serif;
+            font-size: 14px;
+            color: var(--verde-principal);
+        }
+
+        .doc-footer .confidential {
+            margin-top: 15px;
+            font-style: italic;
+            color: var(--terra-claro);
+        }
+
+        /* FLOATING BUTTONS */
+        .floating-controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 200;
+        }
+
+        .float-btn {
+            background: var(--verde-principal);
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Arial', sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(45, 80, 22, 0.3);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .float-btn:hover {
+            background: var(--verde-escuro);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(45, 80, 22, 0.4);
+        }
+
+        .float-btn.lang-btn {
+            background: var(--dourado);
+            color: var(--verde-escuro);
+        }
+
+        .float-btn.lang-btn:hover {
+            background: #c4a84d;
+        }
+
+        /* PRINT STYLES */
+        @media print {
+            @page { size: A4; margin: 2cm 2.5cm; }
+
+            body {
+                font-size: 11pt;
+                line-height: 1.5;
+                background: #fff;
+                color: #000;
+            }
+
+            .sidebar, .floating-controls { display: none !important; }
+
+            .main-content {
+                margin-left: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+
+            .doc-header { page-break-after: avoid; }
+
+            h2, h3, h4 { page-break-after: avoid; }
+
+            section { page-break-inside: avoid; }
+
+            table, .diagram, .callout { page-break-inside: avoid; }
+
+            .contact-section {
+                background: var(--verde-suave) !important;
+                color: var(--verde-escuro) !important;
+                border: 1px solid var(--verde-medio);
+            }
+
+            .contact-section h3 { color: var(--verde-escuro) !important; }
+            .contact-section p { color: var(--texto) !important; }
+            .contact-section .email-link { color: var(--verde-principal); border-color: var(--verde-principal); }
+            .contact-section .signature-name { color: var(--verde-escuro); }
+
+            .references { page-break-before: auto; }
+
+            a { color: var(--verde-principal); text-decoration: none; }
+        }
+
+        /* RESPONSIVE */
+        @media screen and (max-width: 900px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 20px;
+            }
+            .main-content { margin-left: 0; padding: 30px 20px; }
+            .diagram { font-size: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-text">Green Credit</div>
+            <h2>
+                <span class="lang-pt">Nota Técnica</span>
+                <span class="lang-en" style="display:none;">Technical Note</span>
+            </h2>
+            <div class="ref">GT-2026-07/001</div>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#contexto">
+                    <span class="lang-pt">1. Contexto</span>
+                    <span class="lang-en" style="display:none;">1. Context</span>
+                </a></li>
+                <li><a href="#liquidez">
+                    <span class="lang-pt">2. Liquidez da CPR Verde</span>
+                    <span class="lang-en" style="display:none;">2. Green CPR Liquidity</span>
+                </a></li>
+                <li><a href="#liquidez-conceito" class="sub">
+                    <span class="lang-pt">2.1 Conceito de Liquidez</span>
+                    <span class="lang-en" style="display:none;">2.1 Liquidity Concept</span>
+                </a></li>
+                <li><a href="#liquidez-canais" class="sub">
+                    <span class="lang-pt">2.2 Cinco Canais de Liquidez</span>
+                    <span class="lang-en" style="display:none;">2.2 Five Liquidity Channels</span>
+                </a></li>
+                <li><a href="#liquidez-ponte" class="sub">
+                    <span class="lang-pt">2.3 Ativo-Ponte</span>
+                    <span class="lang-en" style="display:none;">2.3 Bridge Asset</span>
+                </a></li>
+                <li><a href="#impactos">
+                    <span class="lang-pt">3. Impactos Diretos na Liquidez</span>
+                    <span class="lang-en" style="display:none;">3. Direct Liquidity Impacts</span>
+                </a></li>
+                <li><a href="#impactos-sinalizacao" class="sub">
+                    <span class="lang-pt">3.1 Efeito Sinalização</span>
+                    <span class="lang-en" style="display:none;">3.1 Signaling Effect</span>
+                </a></li>
+                <li><a href="#impactos-estruturante" class="sub">
+                    <span class="lang-pt">3.2 Efeito Estruturante</span>
+                    <span class="lang-en" style="display:none;">3.2 Structuring Effect</span>
+                </a></li>
+                <li><a href="#impactos-carbono" class="sub">
+                    <span class="lang-pt">3.3 Conexão com Mercado de Carbono</span>
+                    <span class="lang-en" style="display:none;">3.3 Carbon Market Connection</span>
+                </a></li>
+                <li><a href="#obstaculos">
+                    <span class="lang-pt">4. Obstáculos Pendentes</span>
+                    <span class="lang-en" style="display:none;">4. Pending Obstacles</span>
+                </a></li>
+                <li><a href="#obstaculos-cvm" class="sub">
+                    <span class="lang-pt">4.1 Regulamentação CVM</span>
+                    <span class="lang-en" style="display:none;">4.1 CVM Regulation</span>
+                </a></li>
+                <li><a href="#obstaculos-certificacao" class="sub">
+                    <span class="lang-pt">4.2 Certificação por Terceira Parte</span>
+                    <span class="lang-en" style="display:none;">4.2 Third-Party Certification</span>
+                </a></li>
+                <li><a href="#obstaculos-mrv" class="sub">
+                    <span class="lang-pt">4.3 MRV e Padronização</span>
+                    <span class="lang-en" style="display:none;">4.3 MRV and Standardization</span>
+                </a></li>
+                <li><a href="#obstaculos-saf" class="sub">
+                    <span class="lang-pt">4.4 CS-SAF e CRVE</span>
+                    <span class="lang-en" style="display:none;">4.4 CS-SAF and CRVE</span>
+                </a></li>
+                <li><a href="#estrategia">
+                    <span class="lang-pt">5. Implicações Estratégicas</span>
+                    <span class="lang-en" style="display:none;">5. Strategic Implications</span>
+                </a></li>
+                <li><a href="#estrategia-posicionamento" class="sub">
+                    <span class="lang-pt">5.1 Posicionamento</span>
+                    <span class="lang-en" style="display:none;">5.1 Positioning</span>
+                </a></li>
+                <li><a href="#estrategia-diferenciacao" class="sub">
+                    <span class="lang-pt">5.2 Diferenciação</span>
+                    <span class="lang-en" style="display:none;">5.2 Differentiation</span>
+                </a></li>
+                <li><a href="#estrategia-rota" class="sub">
+                    <span class="lang-pt">5.3 Rota Estratégica</span>
+                    <span class="lang-en" style="display:none;">5.3 Strategic Route</span>
+                </a></li>
+                <li><a href="#conclusao">
+                    <span class="lang-pt">6. Conclusão</span>
+                    <span class="lang-en" style="display:none;">6. Conclusion</span>
+                </a></li>
+                <li><a href="#referencias">
+                    <span class="lang-pt">Referências</span>
+                    <span class="lang-en" style="display:none;">References</span>
+                </a></li>
+                <li><a href="#contato">
+                    <span class="lang-pt">Contato</span>
+                    <span class="lang-en" style="display:none;">Contact</span>
+                </a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-contact">
+            <p>
+                <span class="lang-pt">Contato</span>
+                <span class="lang-en" style="display:none;">Contact</span>
+            </p>
+            <a href="mailto:marcellapa@greencredit.agr.br">marcellapa@greencredit.agr.br</a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="doc-header" id="topo">
+            <div class="institution">Green Credit Ecosystems</div>
+            <h1>
+                <span class="lang-pt">Nota Técnica — Análise de Impacto do Guia de Ativos Ambientais do Ministério da Fazenda sobre a Liquidez da CPR Verde</span>
+                <span class="lang-en" style="display:none;">Technical Note — Impact Analysis of the Ministry of Finance's Environmental Assets Guide on Green CPR Liquidity</span>
+            </h1>
+            <div class="subtitle">Ref.: GT-2026-07/001</div>
+            <div class="meta">
+                <span>
+                    <span class="lang-pt">Data: 03 de julho de 2026</span>
+                    <span class="lang-en" style="display:none;">Date: July 3, 2026</span>
+                </span>
+                <span class="divider">|</span>
+                <span>
+                    <span class="lang-pt">Autor: Marcel Lapa — Founder &amp; CEO</span>
+                    <span class="lang-en" style="display:none;">Author: Marcel Lapa — Founder &amp; CEO</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- SEÇÃO 1 -->
+        <section id="contexto">
+            <h2>
+                <span class="lang-pt">1. Contexto</span>
+                <span class="lang-en" style="display:none;">1. Context</span>
+            </h2>
+            <p>
+                <span class="lang-pt">O Ministério da Fazenda, por meio da Secretaria Extraordinária do Mercado de Carbono, publicou o guia institucional <strong>"Ativos Ambientais — Valor Econômico para Quem Investe Gerando Benefícios ao Meio Ambiente"</strong>, consolidando nove instrumentos econômico-ambientais em três grupos temáticos: conservação e serviços ambientais; energia e transição energética; e descarbonização da economia.</span>
+                <span class="lang-en" style="display:none;">The Ministry of Finance, through the Extraordinary Secretariat for the Carbon Market, published the institutional guide <strong>"Environmental Assets — Economic Value for Those Who Invest Generating Environmental Benefits"</strong>, consolidating nine economic-environmental instruments into three thematic groups: conservation and environmental services; energy and energy transition; and economic decarbonization.</span>
+            </p>
+            <p>
+                <span class="lang-pt">O documento, elaborado com base nas leis instituidoras dos ativos e seus decretos regulamentadores, com consulta ao MMA, MME e MAPA, representa a <strong>primeira sistematização oficial unificada</strong> dos ativos ambientais brasileiros em um único instrumento de orientação ao mercado.</span>
+                <span class="lang-en" style="display:none;">The document, prepared based on the laws establishing the assets and their regulatory decrees, with consultation from MMA, MME and MAPA, represents the <strong>first official unified systematization</strong> of Brazilian environmental assets in a single market guidance instrument.</span>
+            </p>
+            <p>
+                <span class="lang-pt">Esta nota técnica analisa os impactos diretos da publicação sobre a <strong>liquidez da Cédula de Produto Rural Verde (CPR Verde)</strong> e as implicações estratégicas para a Green Credit Ecosystems.</span>
+                <span class="lang-en" style="display:none;">This technical note analyzes the direct impacts of the publication on the <strong>liquidity of the Green Rural Product Certificate (CPR Verde)</strong> and the strategic implications for Green Credit Ecosystems.</span>
+            </p>
+        </section>
+
+        <!-- SEÇÃO 2 -->
+        <section id="liquidez">
+            <h2>
+                <span class="lang-pt">2. Liquidez da CPR Verde: Diagnóstico e Oportunidades</span>
+                <span class="lang-en" style="display:none;">2. Green CPR Liquidity: Diagnosis and Opportunities</span>
+            </h2>
+
+            <h3 id="liquidez-conceito">
+                <span class="lang-pt">2.1. O Conceito de Liquidez Aplicado à CPR Verde</span>
+                <span class="lang-en" style="display:none;">2.1. The Liquidity Concept Applied to Green CPR</span>
+            </h3>
+            <p>
+                <span class="lang-pt">Liquidez, neste contexto, é a capacidade do ativo CPR Verde de ser convertido em capital financeiro de forma rápida, previsível e com custos de transação reduzidos. Até a publicação deste guia, a CPR Verde operava com liquidez fragmentada — dependente de operações bilaterais, desestruturadas e sem lastro em produtos financeiros secundários.</span>
+                <span class="lang-en" style="display:none;">Liquidity, in this context, is the ability of the Green CPR asset to be converted into financial capital quickly, predictably, and with reduced transaction costs. Until the publication of this guide, Green CPR operated with fragmented liquidity — dependent on bilateral, unstructured operations without backing in secondary financial products.</span>
+            </p>
+            <p>
+                <span class="lang-pt">O guia altera esse cenário ao <strong>explicitar institucionalmente os canais de liquidez</strong> disponíveis para o ativo.</span>
+                <span class="lang-en" style="display:none;">The guide changes this scenario by <strong>institutionally making explicit the liquidity channels</strong> available for the asset.</span>
+            </p>
+
+            <h3 id="liquidez-canais">
+                <span class="lang-pt">2.2. Os Cinco Canais de Liquidez Identificados no Guia</span>
+                <span class="lang-en" style="display:none;">2.2. The Five Liquidity Channels Identified in the Guide</span>
+            </h3>
+            <p>
+                <span class="lang-pt">A publicação oficial confirma que a CPR Verde possui <strong>cinco vetores de liquidez simultâneos</strong>, o que a diferencia de todos os demais ativos ambientais catalogados:</span>
+                <span class="lang-en" style="display:none;">The official publication confirms that Green CPR has <strong>five simultaneous liquidity vectors</strong>, which differentiates it from all other cataloged environmental assets:</span>
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>
+                            <span class="lang-pt">Canal de Liquidez</span>
+                            <span class="lang-en" style="display:none;">Liquidity Channel</span>
+                        </th>
+                        <th>
+                            <span class="lang-pt">Natureza</span>
+                            <span class="lang-en" style="display:none;">Nature</span>
+                        </th>
+                        <th>
+                            <span class="lang-pt">Status Regulatório</span>
+                            <span class="lang-en" style="display:none;">Regulatory Status</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <strong>
+                                <span class="lang-pt">Negociação direta</span>
+                                <span class="lang-en" style="display:none;">Direct trading</span>
+                            </strong>
+                            <span class="lang-pt">(bolsa, balcão, instituições financeiras)</span>
+                            <span class="lang-en" style="display:none;">(exchange, OTC, financial institutions)</span>
+                        </td>
+                        <td>
+                            <span class="lang-pt">Mercado primário</span>
+                            <span class="lang-en" style="display:none;">Primary market</span>
+                        </td>
+                        <td>
+                            <span class="lang-pt">Operacional</span>
+                            <span class="lang-en" style="display:none;">Operational</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>FIAGRO</strong>
+                            <span class="lang-pt">(Fundos de Investimento nas Cadeias do Agronegócio)</span>
+                            <span class="lang-en" style="display:none;">(Agribusiness Chain Investment Funds)</span>
+                        </td>
+                        <td>
+                            <span class="lang-pt">Fundos de investimento</span>
+                            <span class="lang-en" style="display:none;">Investment funds</span>
+                        </td>
+                        <td>
+                            <span class="lang-pt">Operacional</span>
+                            <span class="lang-en" style="display:none;">Operational</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>FIDC</strong>
+                            <span class="lang-pt">(Fundos de Investimento em Direitos Creditórios)</span>
+                            <span class="lang-en" style="display:none;">(Credit Rights Investment Funds)</span>
+                        </td>
+                        <td>
+                            <span class="lang-pt">Fundos de investimento</span>
+                            <span class="lang-en" style="display:none;">Investment funds</span>
+                        </td>
+                        <td>
+                            <span class="lang-pt">Operacional</span>
+                            <span class="lang-en" style="display:none;">Operational</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>CRA</strong>
+                            <span class="lang-pt">(Certificados de Recebíveis do Agronegócio)</span>
+                            <span class="lang-en" style="display:none;">(Agribusiness Receivables Certificates)</span>
+                        </td>
+                        <td>
+                            <span class="lang-pt">Securitização</span>
+                            <span class="lang-en" style="display:none;">Securitization</span>
+                        </td>
+                        <td>
+                            <span class="lang-pt">Operacional</span>
+                            <span class="lang-en" style="display:none;">Operational</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>PSA</strong>
+                            <span class="lang-pt">(modalidade de pagamento por serviços ambientais)</span>
+                            <span class="lang-en" style="display:none;">(payment for environmental services modality)</span>
+                        </td>
+                        <td>
+                            <span class="lang-pt">Política pública</span>
+                            <span class="lang-en" style="display:none;">Public policy</span>
+                        </td>
+                        <td>
+                            <span class="lang-pt">Operacional</span>
+                            <span class="lang-en" style="display:none;">Operational</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="callout">
+                <strong>
+                    <span class="lang-pt">Destaque:</span>
+                    <span class="lang-en" style="display:none;">Highlight:</span>
+                </strong>
+                <span class="lang-pt">Nenhum outro ativo do guia — CRA, CBIO, CGOB, CS-SAF, CRVE, CBE — apresenta essa multiplicidade de canais de liquidez em estágio operacional simultâneo. A CPR Verde é, portanto, o ativo ambiental brasileiro com maior potencial de liquidez estruturada no momento atual.</span>
+                <span class="lang-en" style="display:none;">No other asset in the guide — CRA, CBIO, CGOB, CS-SAF, CRVE, CBE — presents this multiplicity of liquidity channels in simultaneous operational stage. Green CPR is, therefore, the Brazilian environmental asset with the greatest potential for structured liquidity at present.</span>
+            </div>
+
+            <h3 id="liquidez-ponte">
+                <span class="lang-pt">2.3. A CPR Verde como Ativo-Ponte</span>
+                <span class="lang-en" style="display:none;">2.3. Green CPR as a Bridge Asset</span>
+            </h3>
+            <p>
+                <span class="lang-pt">O guia revela uma característica estrutural da CPR Verde que merece destaque: sua função de <strong>ativo-ponte</strong> entre três universos econômicos distintos:</span>
+                <span class="lang-en" style="display:none;">The guide reveals a structural characteristic of Green CPR that deserves emphasis: its function as a <strong>bridge asset</strong> between three distinct economic universes:</span>
+            </p>
+
+            <div class="diagram">┌─────────────────────────────────────────────────────────────────────┐
+│                      CPR VERDE — ATIVO-PONTE                        │
+├─────────────────────────┬─────────────────────────┬─────────────────┤
+│   MERCADO DE            │   MERCADO DE            │   POLÍTICA      │
+│   CAPITAIS              │   CARBONO               │   PÚBLICA       │
+│                         │                         │                 │
+│   • CRA                 │   • Créditos de         │   • PSA         │
+│   • FIAGRO              │     carbono voluntário  │   • CRA como    │
+│   • FIDC                │   • CRVE (SBCE)         │     pagamento   │
+│   • Green Bonds         │                         │   • Comodato    │
+└──────────────────────────────────────────────────┴─────────────────┘</div>
+
+            <p>
+                <span class="lang-pt">Essa transversalidade é inédita entre os ativos ambientais brasileiros e constitui a <strong>principal vantagem competitiva</strong> da CPR Verde em termos de liquidez.</span>
+                <span class="lang-en" style="display:none;">This transversality is unprecedented among Brazilian environmental assets and constitutes the <strong>main competitive advantage</strong> of Green CPR in terms of liquidity.</span>
+            </p>
+        </section>
+
+        <!-- SEÇÃO 3 -->
+        <section id="impactos">
+            <h2>
+                <span class="lang-pt">3. Impactos Diretos na Liquidez</span>
+                <span class="lang-en" style="display:none;">3. Direct Liquidity Impacts</span>
+            </h2>
+
+            <h3 id="impactos-sinalizacao">
+                <span class="lang-pt">3.1. Efeito Sinalização Institucional</span>
+                <span class="lang-en" style="display:none;">3.1. Institutional Signaling Effect</span>
+            </h3>
+            <p>
+                <span class="lang-pt">A publicação do guia pelo Ministério da Fazenda produz um <strong>efeito sinalização</strong> que impacta diretamente a liquidez:</span>
+                <span class="lang-en" style="display:none;">The publication of the guide by the Ministry of Finance produces a <strong>signaling effect</strong> that directly impacts liquidity:</span>
+            </p>
+            <ul>
+                <li>
+                    <span class="lang-pt"><strong>Reduz assimetria informacional</strong> entre ofertantes e demandantes de CPR Verde;</span>
+                    <span class="lang-en" style="display:none;"><strong>Reduces information asymmetry</strong> between suppliers and demanders of Green CPR;</span>
+                </li>
+                <li>
+                    <span class="lang-pt"><strong>Legitima o ativo</strong> perante investidores institucionais, fundos e bancos;</span>
+                    <span class="lang-en" style="display:none;"><strong>Legitimizes the asset</strong> before institutional investors, funds and banks;</span>
+                </li>
+                <li>
+                    <span class="lang-pt"><strong>Orienta o mercado</strong> sobre a estruturação e os canais disponíveis;</span>
+                    <span class="lang-en" style="display:none;"><strong>Guides the market</strong> on structuring and available channels;</span>
+                </li>
+                <li>
+                    <span class="lang-pt"><strong>Antecipa regulamentação</strong> ao sinalizar a agenda de evolução do marco legal.</span>
+                    <span class="lang-en" style="display:none;"><strong>Anticipates regulation</strong> by signaling the legal framework evolution agenda.</span>
+                </li>
+            </ul>
+
+            <h3 id="impactos-estruturante">
+                <span class="lang-pt">3.2. Efeito Estruturante sobre Produtos Financeiros</span>
+                <span class="lang-en" style="display:none;">3.2. Structuring Effect on Financial Products</span>
+            </h3>
+            <p>
+                <span class="lang-pt">O guia confirma que a CPR Verde pode servir de <strong>lastro para produtos financeiros secundários</strong>, o que é o principal motor de liquidez em mercados de capitais:</span>
+                <span class="lang-en" style="display:none;">The guide confirms that Green CPR can serve as <strong>backing for secondary financial products</strong>, which is the main liquidity driver in capital markets:</span>
+            </p>
+            <ul>
+                <li>
+                    <span class="lang-pt"><strong>CPRs Verdes → CRA:</strong> permite securitização e acesso a investidores de renda fixa;</span>
+                    <span class="lang-en" style="display:none;"><strong>Green CPRs → CRA:</strong> enables securitization and access to fixed-income investors;</span>
+                </li>
+                <li>
+                    <span class="lang-pt"><strong>CPRs Verdes → FIAGRO/FIDC:</strong> permite pooling de ativos e diversificação de risco;</span>
+                    <span class="lang-en" style="display:none;"><strong>Green CPRs → FIAGRO/FIDC:</strong> enables asset pooling and risk diversification;</span>
+                </li>
+                <li>
+                    <span class="lang-pt"><strong>CPRs Verdes → Green Bonds:</strong> permite emissão de títulos verdes com lastro ambiental verificável.</span>
+                    <span class="lang-en" style="display:none;"><strong>Green CPRs → Green Bonds:</strong> enables issuance of green bonds with verifiable environmental backing.</span>
+                </li>
+            </ul>
+            <p>
+                <span class="lang-pt">Cada um desses produtos secundários amplifica a liquidez da CPR Verde ao multiplicar o número de agentes econômicos capazes de demandá-la.</span>
+                <span class="lang-en" style="display:none;">Each of these secondary products amplifies Green CPR liquidity by multiplying the number of economic agents able to demand it.</span>
+            </p>
+
+            <h3 id="impactos-carbono">
+                <span class="lang-pt">3.3. Efeito de Conexão com o Mercado de Carbono</span>
+                <span class="lang-en" style="display:none;">3.3. Carbon Market Connection Effect</span>
+            </h3>
+            <p>
+                <span class="lang-pt">O guia estabelece a rota técnica: <strong>CPR Verde → Crédito de Carbono Voluntário → CRVE (SBCE)</strong>. Embora a CPR Verde não seja, em si, um crédito de carbono, seus lastros ambientais (redução de emissões GEE, estoque de carbono florestal, conservação de biodiversidade) são <strong>compatíveis metodologicamente</strong> com projetos de crédito de carbono.</span>
+                <span class="lang-en" style="display:none;">The guide establishes the technical route: <strong>Green CPR → Voluntary Carbon Credit → CRVE (SBCE)</strong>. Although Green CPR is not, in itself, a carbon credit, its environmental backings (GHG emission reduction, forest carbon stock, biodiversity conservation) are <strong>methodologically compatible</strong> with carbon credit projects.</span>
+            </p>
+            <p>
+                <span class="lang-pt">Isso significa que uma CPR Verde bem estruturada pode, no futuro, ter seu lastro ambiental convertido em CRVEs quando o SBCE estiver plenamente operacional, criando um <strong>canal adicional de liquidez</strong> que ainda não existe plenamente hoje, mas cuja arquitetura já está desenhada.</span>
+                <span class="lang-en" style="display:none;">This means that a well-structured Green CPR may, in the future, have its environmental backing converted into CRVEs when the SBCE is fully operational, creating an <strong>additional liquidity channel</strong> that does not yet fully exist today, but whose architecture is already designed.</span>
+            </p>
+        </section>
+
+        <!-- SEÇÃO 4 -->
+        <section id="obstaculos">
+            <h2>
+                <span class="lang-pt">4. Obstáculos Pendentes à Liquidez Plena</span>
+                <span class="lang-en" style="display:none;">4. Pending Obstacles to Full Liquidity</span>
+            </h2>
+            <p>
+                <span class="lang-pt">A análise técnica exige honestidade sobre os obstáculos que ainda limitam a liquidez plena da CPR Verde:</span>
+                <span class="lang-en" style="display:none;">Technical analysis requires honesty about the obstacles that still limit full Green CPR liquidity:</span>
+            </p>
+
+            <h3 id="obstaculos-cvm">
+                <span class="lang-pt">4.1. Regulamentação da CVM</span>
+                <span class="lang-en" style="display:none;">4.1. CVM Regulation</span>
+            </h3>
+            <p>
+                <span class="lang-pt">O guia menciona, em relação a múltiplos ativos (CRVE, CGOB, créditos de carbono e CBE), que a <strong>aquisição por fundos de investimento depende de regulamentação específica da CVM</strong>. Embora a CPR Verde já opere via FIAGRO e FIDC, a ampliação do acesso por fundos de investimento em geral depende desse marco regulatório.</span>
+                <span class="lang-en" style="display:none;">The guide mentions, in relation to multiple assets (CRVE, CGOB, carbon credits and CBE), that <strong>acquisition by investment funds depends on specific CVM regulation</strong>. Although Green CPR already operates via FIAGRO and FIDC, expanding access through investment funds in general depends on this regulatory framework.</span>
+            </p>
+
+            <h3 id="obstaculos-certificacao">
+                <span class="lang-pt">4.2. Certificação por Terceira Parte</span>
+                <span class="lang-en" style="display:none;">4.2. Third-Party Certification</span>
+            </h3>
+            <p>
+                <span class="lang-pt">O guia reitera que a emissão da CPR Verde exige <strong>certificação por terceira parte</strong> que comprove e identifique o serviço ambiental. A ausência de um ecossistema robusto de certificadoras especializadas, com metodologias padronizadas e custos acessíveis, permanece como o <strong>principal gargalo</strong> para a liquidez em escala.</span>
+                <span class="lang-en" style="display:none;">The guide reiterates that Green CPR issuance requires <strong>third-party certification</strong> that proves and identifies the environmental service. The absence of a robust ecosystem of specialized certifiers, with standardized methodologies and accessible costs, remains the <strong>main bottleneck</strong> for liquidity at scale.</span>
+            </p>
+
+            <h3 id="obstaculos-mrv">
+                <span class="lang-pt">4.3. MRV e Padronização Metodológica</span>
+                <span class="lang-en" style="display:none;">4.3. MRV and Methodological Standardization</span>
+            </h3>
+            <p>
+                <span class="lang-pt">A rastreabilidade e a verificabilidade dos resultados ambientais são pré-requisitos para a liquidez. A ausência de padrões MRV (Monitoramento, Relato e Verificação) unificados para serviços ambientais além do carbono — como biodiversidade, recursos hídricos e conservação do solo — limita a comparabilidade e, portanto, a precificação eficiente.</span>
+                <span class="lang-en" style="display:none;">Traceability and verifiability of environmental results are prerequisites for liquidity. The absence of unified MRV (Monitoring, Reporting and Verification) standards for environmental services beyond carbon — such as biodiversity, water resources and soil conservation — limits comparability and, therefore, efficient pricing.</span>
+            </p>
+
+            <h3 id="obstaculos-saf">
+                <span class="lang-pt">4.4. CS-SAF e CRVE em Regulamentação</span>
+                <span class="lang-en" style="display:none;">4.4. CS-SAF and CRVE Under Regulation</span>
+            </h3>
+            <p>
+                <span class="lang-pt">O guia indica claramente que o CS-SAF e o CRVE estão <strong>em fase de regulamentação</strong>. Embora não impactem diretamente a CPR Verde hoje, representam canais futuros de liquidez cuja maturação depende de decisões regulatórias ainda pendentes.</span>
+                <span class="lang-en" style="display:none;">The guide clearly indicates that CS-SAF and CRVE are <strong>under regulation</strong>. Although they do not directly impact Green CPR today, they represent future liquidity channels whose maturation depends on still pending regulatory decisions.</span>
+            </p>
+
+            <div class="callout warning">
+                <strong>
+                    <span class="lang-pt">Atenção:</span>
+                    <span class="lang-en" style="display:none;">Attention:</span>
+                </strong>
+                <span class="lang-pt">Os obstáculos identificados não invalidam a tese de liquidez da CPR Verde — antes, a delimitam com precisão. A empresa que resolver primeiro o nó da certificação por terceira parte com metodologia replicável e custo acessível capturará posição dominante no mercado.</span>
+                <span class="lang-en" style="display:none;">The identified obstacles do not invalidate the Green CPR liquidity thesis — rather, they delimit it precisely. The company that first resolves the third-party certification knot with replicable methodology and accessible cost will capture a dominant market position.</span>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 5 -->
+        <section id="estrategia">
+            <h2>
+                <span class="lang-pt">5. Implicações Estratégicas para a Green Credit Ecosystems</span>
+                <span class="lang-en" style="display:none;">5. Strategic Implications for Green Credit Ecosystems</span>
+            </h2>
+
+            <h3 id="estrategia-posicionamento">
+                <span class="lang-pt">5.1. Posicionamento Competitivo</span>
+                <span class="lang-en" style="display:none;">5.1. Competitive Positioning</span>
+            </h3>
+            <p>
+                <span class="lang-pt">A Green Credit Ecosystems está posicionada na <strong>intersecção exata</strong> dos cinco canais de liquidez da CPR Verde identificados no guia. O modelo de negócio da empresa — que integra estruturação de CPR Verde, certificação ambiental, conexão com PSA e articulação com mercado de capitais — é <strong>precisamente o modelo que o guia oficial valida</strong>.</span>
+                <span class="lang-en" style="display:none;">Green Credit Ecosystems is positioned at the <strong>exact intersection</strong> of the five Green CPR liquidity channels identified in the guide. The company's business model — which integrates Green CPR structuring, environmental certification, PSA connection and capital market articulation — is <strong>precisely the model that the official guide validates</strong>.</span>
+            </p>
+
+            <h3 id="estrategia-diferenciacao">
+                <span class="lang-pt">5.2. Diferenciação pela Certificação</span>
+                <span class="lang-en" style="display:none;">5.2. Differentiation through Certification</span>
+            </h3>
+            <p>
+                <span class="lang-pt">O gargalo da certificação por terceira parte é, simultaneamente, o maior obstáculo do mercado e a <strong>maior oportunidade competitiva</strong> para a Green Credit. Empresas que desenvolverem metodologias de certificação replicáveis, com custo reduzido e reconhecimento institucional, capturarão a maior fatia de valor da cadeia.</span>
+                <span class="lang-en" style="display:none;">The third-party certification bottleneck is simultaneously the market's greatest obstacle and the <strong>greatest competitive opportunity</strong> for Green Credit. Companies that develop replicable certification methodologies, with reduced cost and institutional recognition, will capture the largest share of the value chain.</span>
+            </p>
+
+            <h3 id="estrategia-rota">
+                <span class="lang-pt">5.3. Rota Estratégica Recomendada</span>
+                <span class="lang-en" style="display:none;">5.3. Recommended Strategic Route</span>
+            </h3>
+            <p>
+                <span class="lang-pt">Com base na análise do guia, recomenda-se a seguinte rota estratégica:</span>
+                <span class="lang-en" style="display:none;">Based on the guide analysis, the following strategic route is recommended:</span>
+            </p>
+
+            <ul class="timeline">
+                <li>
+                    <strong>
+                        <span class="lang-pt">Curto prazo (2026):</span>
+                        <span class="lang-en" style="display:none;">Short term (2026):</span>
+                    </strong>
+                    <span class="lang-pt">Consolidar a estruturação de CPR Verde com certificação por terceira parte e conexão com PSA, operando nos canais já regulamentados (FIAGRO, FIDC, negociação direta).</span>
+                    <span class="lang-en" style="display:none;">Consolidate Green CPR structuring with third-party certification and PSA connection, operating in already regulated channels (FIAGRO, FIDC, direct trading).</span>
+                </li>
+                <li>
+                    <strong>
+                        <span class="lang-pt">Médio prazo (2027–2028):</span>
+                        <span class="lang-en" style="display:none;">Medium term (2027–2028):</span>
+                    </strong>
+                    <span class="lang-pt">Estruturar operações de securitização via CRA com lastro em CPR Verdes, ampliando o acesso a investidores de renda fixa. Desenvolver metodologias MRV para biodiversidade e serviços ecossistêmicos que permitam a conversão futura de lastros em créditos de carbono.</span>
+                    <span class="lang-en" style="display:none;">Structure securitization operations via CRA backed by Green CPRs, expanding access to fixed-income investors. Develop MRV methodologies for biodiversity and ecosystem services that enable future conversion of backings into carbon credits.</span>
+                </li>
+                <li>
+                    <strong>
+                        <span class="lang-pt">Longo prazo (2029+):</span>
+                        <span class="lang-en" style="display:none;">Long term (2029+):</span>
+                    </strong>
+                    <span class="lang-pt">Posicionar as CPR Verdes estruturadas pela Green Credit como elegíveis para conversão em CRVEs quando o SBCE estiver plenamente operacional, criando um pipeline de liquidez no mercado regulado de carbono.</span>
+                    <span class="lang-en" style="display:none;">Position Green CPRs structured by Green Credit as eligible for conversion into CRVEs when the SBCE is fully operational, creating a liquidity pipeline in the regulated carbon market.</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- SEÇÃO 6 -->
+        <section id="conclusao">
+            <h2>
+                <span class="lang-pt">6. Conclusão</span>
+                <span class="lang-en" style="display:none;">6. Conclusion</span>
+            </h2>
+            <p>
+                <span class="lang-pt">O Guia de Ativos Ambientais do Ministério da Fazenda representa um <strong>marco regulatório-institucional</strong> que altera substancialmente o cenário de liquidez da CPR Verde. Ao consolidar os canais de negociação, explicitar os produtos financeiros secundários e sinalizar a evolução regulatória, o documento reduz incertezas, orienta o mercado e legitima a CPR Verde como instrumento de primeira camada da economia verde brasileira.</span>
+                <span class="lang-en" style="display:none;">The Ministry of Finance's Environmental Assets Guide represents a <strong>regulatory-institutional milestone</strong> that substantially changes the Green CPR liquidity scenario. By consolidating trading channels, making secondary financial products explicit and signaling regulatory evolution, the document reduces uncertainties, guides the market and legitimizes Green CPR as a first-layer instrument of the Brazilian green economy.</span>
+            </p>
+            <p>
+                <span class="lang-pt">A CPR Verde emerge do guia como o <strong>ativo ambiental brasileiro com maior potencial de liquidez estruturada</strong>, por sua capacidade única de operar simultaneamente nos mercados de capitais, de carbono e de políticas públicas.</span>
+                <span class="lang-en" style="display:none;">Green CPR emerges from the guide as the <strong>Brazilian environmental asset with the greatest potential for structured liquidity</strong>, due to its unique ability to operate simultaneously in capital, carbon and public policy markets.</span>
+            </p>
+            <p>
+                <span class="lang-pt">Para a Green Credit Ecosystems, o guia é uma <strong>validação institucional da tese central</strong> do modelo de negócio. A execução estratégica — com foco na certificação, na padronização metodológica e na articulação entre os canais de liquidez — determinará a capacidade da empresa de capturar o valor gerado por esse novo cenário.</span>
+                <span class="lang-en" style="display:none;">For Green Credit Ecosystems, the guide is an <strong>institutional validation of the central thesis</strong> of the business model. Strategic execution — focused on certification, methodological standardization and articulation between liquidity channels — will determine the company's ability to capture the value generated by this new scenario.</span>
+            </p>
+        </section>
+
+        <!-- REFERÊNCIAS -->
+        <section id="referencias">
+            <h2>
+                <span class="lang-pt">Referências</span>
+                <span class="lang-en" style="display:none;">References</span>
+            </h2>
+            <div class="references">
+                <ol>
+                    <li>BRASIL. Ministério da Fazenda. Secretaria Extraordinária do Mercado de Carbono. <em>Ativos Ambientais — Valor Econômico para Quem Investe Gerando Benefícios ao Meio Ambiente</em>. Brasília, 2025.</li>
+                    <li>BRASIL. Lei nº 15.042, de 11 de dezembro de 2024. Institui o Sistema Brasileiro de Comércio de Emissões de Gases de Efeito Estufa (SBCE). <em>Diário Oficial da União</em>, Brasília, DF, 2024.</li>
+                    <li>BRASIL. Lei nº 14.524, de 11 de janeiro de 2023. Dispõe sobre a Cédula de Produto Rural Verde (CPR Verde). <em>Diário Oficial da União</em>, Brasília, DF, 2023.</li>
+                    <li>BRASIL. Lei nº 14.127, de 5 de março de 2021. Dispõe sobre a Cota de Reserva Ambiental (CRA) e altera a Lei nº 12.651/2012. <em>Diário Oficial da União</em>, Brasília, DF, 2021.</li>
+                    <li>BRASIL. Lei nº 14.525, de 11 de janeiro de 2023. Institui a Política Nacional de Pagamento por Serviços Ambientais (PNPSA). <em>Diário Oficial da União</em>, Brasília, DF, 2023.</li>
+                    <li>BRASIL. Lei nº 13.986, de 7 de abril de 2020. Institui o Sistema de Registro Liquidação de Operações e dispõe sobre a Cédula de Produto Rural (CPR). <em>Diário Oficial da União</em>, Brasília, DF, 2020.</li>
+                    <li>BRASIL. Lei nº 11.413, de 28 de dezembro de 2023. Institui o Certificado de Crédito de Reciclagem e demais instrumentos de logística reversa. <em>Diário Oficial da União</em>, Brasília, DF, 2023.</li>
+                    <li>BRASIL. Resolução ANP nº 791, de 2019. Dispõe sobre o Programa RenovaBio e a emissão de CBIO. <em>Diário Oficial da União</em>, Brasília, DF, 2019.</li>
+                    <li>BRASIL. Ministério de Minas e Energia. <em>Certificado de Garantia de Origem do Biometano (CGOB)</em>. Resolução CNPE nº 16/2022. Brasília, DF, 2022.</li>
+                    <li>BRASIL. Comissão de Valores Mobiliários (CVM). <em>Consultas Públicas sobre Ativos Ambientais e Valores Mobiliários Verdes</em>. Brasília, DF, 2024–2026.</li>
+                    <li>UNFCCC. <em>Paris Agreement</em>. United Nations Framework Convention on Climate Change, 2015.</li>
+                    <li>ICVCM. <em>Core Carbon Principles</em>. Integrity Council for the Voluntary Carbon Market, 2023.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section id="contato">
+            <div class="contact-section">
+                <h3>
+                    <span class="lang-pt">Contato Institucional</span>
+                    <span class="lang-en" style="display:none;">Institutional Contact</span>
+                </h3>
+                <p>
+                    <span class="lang-pt">Para receber a versão em PDF desta Nota Técnica ou para estabelecer contato institucional com a Green Credit Ecosystems:</span>
+                    <span class="lang-en" style="display:none;">To receive the PDF version of this Technical Note or to establish institutional contact with Green Credit Ecosystems:</span>
+                </p>
+                <a href="mailto:marcellapa@greencredit.agr.br?subject=Contato%20Institucional%20-%20Green%20Credit%20Ecosystems" class="email-link">
+                     marcellapa@greencredit.agr.br
+                </a>
+                <p class="signature-name">
+                    <strong>Marcel Lapa</strong> — Founder &amp; CEO
+                </p>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="doc-footer">
+            <div class="signature">
+                <strong>Marcel Lapa</strong><br>
+                Founder &amp; CEO — Green Credit Ecosystems
+            </div>
+            <p>
+                <span class="lang-pt">Nota técnica elaborada com base no guia "Ativos Ambientais — Valor Econômico para Quem Investe Gerando Benefícios ao Meio Ambiente", publicado pelo Ministério da Fazenda / Secretaria Extraordinária do Mercado de Carbono, 2025.</span>
+                <span class="lang-en" style="display:none;">Technical note prepared based on the guide "Environmental Assets — Economic Value for Those Who Invest Generating Environmental Benefits", published by the Ministry of Finance / Extraordinary Secretariat for the Carbon Market, 2025.</span>
+            </p>
+            <p class="confidential">
+                <span class="lang-pt">Documento de uso interno e estratégico. Permitida a reprodução parcial com citação da fonte.<br>© 2026 Green Credit Ecosystems. Todos os direitos reservados.</span>
+                <span class="lang-en" style="display:none;">Internal and strategic use document. Partial reproduction allowed with source citation.<br>© 2026 Green Credit Ecosystems. All rights reserved.</span>
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- FLOATING CONTROLS -->
+    <div class="floating-controls">
+        <button class="float-btn lang-btn" onclick="toggleLanguage()" title="Alternar idioma / Toggle language" id="langBtn">
+            🌐 <span id="langLabel">EN</span>
+        </button>
+        <button class="float-btn" onclick="window.print()" title="Imprimir em A4 / Print A4">
+            🖨️ <span class="lang-pt">Imprimir A4</span><span class="lang-en" style="display:none;">Print A4</span>
+        </button>
+    </div>
+
+    <!-- LANGUAGE TOGGLE SCRIPT -->
+    <script>
+        let currentLang = 'pt';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'pt' ? 'en' : 'pt';
+
+            const ptElements = document.querySelectorAll('.lang-pt');
+            const enElements = document.querySelectorAll('.lang-en');
+
+            if (currentLang === 'en') {
+                ptElements.forEach(el => el.style.display = 'none');
+                enElements.forEach(el => el.style.display = 'inline');
+                document.getElementById('langLabel').textContent = 'PT';
+                document.documentElement.lang = 'en';
+            } else {
+                ptElements.forEach(el => el.style.display = 'inline');
+                enElements.forEach(el => el.style.display = 'none');
+                document.getElementById('langLabel').textContent = 'EN';
+                document.documentElement.lang = 'pt-BR';
+            }
+        }
+    </script>
+
+</body>
+</html>
